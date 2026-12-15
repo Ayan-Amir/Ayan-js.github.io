@@ -14,21 +14,21 @@ Portfolio
 │
 └── Main content (single-page sections)
     │
-    ├── #home — Hero / Introduction
+    ├── #home - Hero / Introduction
     │   ├── Title: Software Engineer
     │   └── Intro text + CTA (optional)
     │
-    ├── #technologies — Skills
+    ├── #technologies - Skills
     │   ├── Subtitle: Skills
     │   └── Tech stack (see PORTFOLIO_CONTENT.md)
     │
-    ├── #portfolio — Portfolio (commented out)
+    ├── #portfolio - Portfolio (commented out)
     │   └── Project cards: Booosted, Zendash, XON, Blabble, Zain Report (see PORTFOLIO_CONTENT.md)
     │
-    ├── #services — My Services (commented out)
+    ├── #services - My Services (commented out)
     │   └── Custom Website Development
     │
-    └── #contact — Contacts (nav link only, section not implemented)
+    └── #contact - Contacts (nav link only, section not implemented)
 ```
 
 ---

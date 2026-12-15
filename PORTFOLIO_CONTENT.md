@@ -1,6 +1,6 @@
 # Portfolio Content (from Resume)
 
-Source: Ayyan Amir Resume — use for copy, sections, and project cards.
+Source: Ayyan Amir Resume - use for copy, sections, and project cards.
 
 ---
 
@@ -34,31 +34,31 @@ Source: Ayyan Amir Resume — use for copy, sections, and project cards.
 
 ## Portfolio Projects
 
-### 1. Booosted (AI Chatbots) — Cogent Labs
+### 1. Booosted (AI Chatbots) - Cogent Labs
 - Full AI chatbot platform for customer support
 - Chatbot training via file uploads and web URLs
 - Context-aware, proactive responses
 - High responsiveness, leading chatbot service in Finland
 
-### 2. Zendash (Marketing Analytics Aggregator) — Cogent Labs
+### 2. Zendash (Marketing Analytics Aggregator) - Cogent Labs
 - Built from the ground up with scalable architecture
 - Drag-and-drop layout for customizable analytics dashboards
 - ApexCharts, Stripe (payments, subscriptions)
 - Gen AI for dashboard summaries and insights (SMBs)
 
-### 3. XON (Study & Revision Flashcard App) — Cogent Labs
+### 3. XON (Study & Revision Flashcard App) - Cogent Labs
 - 4+ dynamic flashcard types with interactive features
 - Notion-like rich text editor for creating flashcards
 - Led frontend team, mentored junior developers
 - Clean, scalable, reusable components
 
-### 4. Blabble (Mortgage Lead Management System, UK) — Cogent Labs
+### 4. Blabble (Mortgage Lead Management System, UK) - Cogent Labs
 - Buy, manage, convert mortgage leads in real-time
 - MUI theming system
 - PWA (offline support, cross-device)
 - Redux-Saga, Stripe integration
 
-### 5. Zain Annual Report 2020 (Kuwait) — LogicsDrive
+### 5. Zain Annual Report 2020 (Kuwait) - LogicsDrive
 - Interactive annual report with responsive interface
 - GSAP 3 animations on 10+ pages
 - Reusable components, cross-functional collaboration
@@ -81,4 +81,4 @@ Source: Ayyan Amir Resume — use for copy, sections, and project cards.
 
 **Bachelor of Science in Computer Science** (CGPA: 3.27)  
 Government College University, Faisalabad  
-Sep 2018 – Aug 2022
+Sep 2018 - Aug 2022

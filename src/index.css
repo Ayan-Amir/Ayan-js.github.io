@@ -4,64 +4,212 @@
 
 @theme {
   --font-sans: 'Outfit', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Space Grotesk', 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  --accent: 34 211 238; /* cyan-400 */
+  --accent-2: 59 130 246; /* blue-500 */
+  --accent-3: 52 211 153; /* emerald-400 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.light {
+  --accent: 8 145 178; /* cyan-600 */
+  --accent-2: 37 99 235; /* blue-600 */
+  --accent-3: 5 150 105; /* emerald-600 */
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   font-family: var(--font-sans);
-  @apply bg-slate-950 text-slate-50 antialiased transition-colors duration-300 light:bg-slate-50 light:text-slate-900;
+  @apply bg-[#05070d] text-slate-50 antialiased transition-colors duration-300 light:bg-slate-50 light:text-slate-900;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.3);
 }
 
 @layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Film grain, inline so it never depends on a third-party host */
   .noise {
     position: fixed;
-    top: -50%;
-    left: -50%;
-    right: -50%;
-    bottom: -50%;
-    width: 200%;
-    height: 200%;
-    background: transparent url('http://assets.iceable.com/img/noise-transparent.png') repeat 0 0;
-    background-repeat: repeat;
+    inset: 0;
     pointer-events: none;
-    z-index: 100;
-    opacity: 0.05;
+    z-index: 60;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   .light .noise {
-    opacity: 0.02;
+    opacity: 0.035;
   }
 
   .glass {
-    @apply border border-white/10 bg-white/5 backdrop-blur-md shadow-xl transition-all duration-300 light:border-slate-200 light:bg-white light:shadow-slate-200/50;
+    @apply border border-white/[0.07] bg-white/[0.03] backdrop-blur-md transition-[border-color,background-color,box-shadow,transform] duration-300 light:border-slate-200 light:bg-white light:shadow-sm;
   }
 
   .glass-header {
-    @apply border-b border-white/10 bg-slate-950/80 backdrop-blur-xl light:border-slate-200 light:bg-slate-50/80;
+    @apply border border-white/10 bg-slate-950/60 backdrop-blur-xl light:border-slate-200 light:bg-white/70;
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent light:from-cyan-600 light:to-indigo-600;
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--accent)) 0%,
+      rgb(var(--accent-2)) 35%,
+      rgb(var(--accent-3)) 65%,
+      rgb(var(--accent)) 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-pan 8s linear infinite;
   }
 
   .ai-grid {
     background-image:
-      linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
-    background-size: 42px 42px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, black 40%, transparent 90%);
-    mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, black 40%, transparent 90%);
+      linear-gradient(to right, rgb(var(--accent) / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--accent) / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 85%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 85%);
   }
 
-  .light .ai-grid {
-    background-image:
-      linear-gradient(to right, rgba(8, 145, 178, 0.12) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(8, 145, 178, 0.12) 1px, transparent 1px);
+  /* Eyebrow label used above every section heading */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] font-medium tracking-[0.18em] text-cyan-300 uppercase light:border-slate-200 light:bg-white light:text-cyan-700;
   }
+
+  /* Pointer-tracked spotlight: JS sets --mx/--my on the element */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, -20%),
+      rgb(var(--accent) / 0.65),
+      rgb(var(--accent-2) / 0.25) 40%,
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(500px circle at var(--mx, 50%) var(--my, -20%), rgb(var(--accent) / 0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  /* Rotating conic border for the highlighted cards */
+  .beam-border {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .beam-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--beam-angle),
+      transparent 0deg,
+      rgb(var(--accent)) 40deg,
+      rgb(var(--accent-3)) 80deg,
+      transparent 120deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: beam-spin 4s linear infinite;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  /* Split-text helpers: lines clip so words rise out of a mask */
+  .split-line {
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+}
+
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes gradient-pan {
+  to {
+    background-position: -250% 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
 }
 
 @keyframes pulse-dot {
@@ -81,63 +229,142 @@ body {
   animation: pulse-dot 1.8s ease-in-out infinite;
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0px) rotate(0deg);
-  }
-
+@keyframes caret {
   50% {
-    transform: translateY(-10px) rotate(1deg);
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+/* Pulses travelling along diagram lines */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 6 194;
+  animation: dash-flow 3s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counter-orbit {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit 40s linear infinite;
+}
+
+.animate-counter-orbit {
+  animation: counter-orbit 40s linear infinite;
+}
+
+@keyframes hub-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
   }
 
   100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.animate-hub-ping {
+  animation: hub-ping 2.6s var(--ease-out) infinite;
 }
 
-.floating {
-  will-change: transform;
-}
-
-/* Custom Cursor */
-.custom-cursor {
+/* Custom cursor: a dot that tracks 1:1 and a ring that trails */
+.cursor-dot,
+.cursor-ring {
   position: fixed;
   top: 0;
   left: 0;
-  width: 20px;
-  height: 20px;
-  border: 1px solid rgba(6, 182, 212, 0.5);
-  border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
+  border-radius: 9999px;
   transform: translate(-50%, -50%);
-  mix-blend-mode: difference;
-  transition: width 0.3s, height 0.3s, background-color 0.3s;
+  opacity: 0;
+  transition: opacity 0.3s;
 }
 
-.custom-cursor.active {
-  width: 50px;
-  height: 50px;
-  background-color: white;
-  border-color: white;
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: rgb(var(--accent));
 }
 
-@media (hover: none) and (pointer: coarse) {
-  .custom-cursor {
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(var(--accent) / 0.5);
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out),
+    background-color 0.35s,
+    border-color 0.35s,
+    opacity 0.3s;
+}
+
+.cursor-ring.is-active {
+  width: 64px;
+  height: 64px;
+  background: rgb(var(--accent) / 0.08);
+  border-color: rgb(var(--accent) / 0.8);
+}
+
+.has-cursor .cursor-dot,
+.has-cursor .cursor-ring {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
     display: none;
   }
 }
 
-body {
-  cursor: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 
-@media (hover: none) and (pointer: coarse) {
-  body {
-    cursor: auto;
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
   }
+}
+
+@keyframes float-y {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-y {
+  animation: float-y 6s ease-in-out infinite;
 }

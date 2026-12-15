@@ -31,6 +31,7 @@ export const SKILL_ICONS = {
 
 export const NAV_LINKS = [
   { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#technologies', label: 'Skills' },
   { href: '#certifications', label: 'Certifications' },
@@ -43,13 +44,13 @@ export const HERO = {
   role: 'Full-Stack AI Engineer',
   tagline: 'Production-Grade AI & Agentic Systems',
   intro:
-    'I design and ship AI-powered products, from LLM agents and RAG pipelines to the full-stack platforms that put them in front of real users. With a focus on performance, scalability, and elite user experiences, I build high-impact applications that drive measurable growth and technological innovation.',
+    'Full-stack engineer with 5+ years building scalable web apps and AI-powered platforms: RAG chatbots, LLM integrations and agentic workflows, on React, Django and PostgreSQL. I lead frontend teams and ship products end to end, from architecture to deployment.',
 };
 
 export const ABOUT = {
   photo: profilePicture,
   description:
-    'With over 5 years of hands-on experience, I specialize in building AI-powered products, including LLM integrations, RAG pipelines, and agentic workflows, backed by full-stack engineering that bridges complex backend logic and intuitive frontend design. My journey has taken me from delivering interfaces for global brands like Zain Group at LogicsDrive to leading frontend teams at Cogent Labs, where I build AI-powered platforms and mentor developers. I back my work with comprehensive unit and integration tests, and I am driven by the challenge of transforming complex requirements into clean, performant, and user-centric digital products.',
+    'Software engineer with 5+ years building scalable, high-performance web applications and AI-powered platforms. At Cogent Labs I lead the frontend team, mentor engineers and built the shared component library the whole company ships with, and I have grown into full-stack delivery with Django and PostgreSQL. Before that I built interfaces for Zain Group and Aqarat at LogicsDrive. I care about clean code, intuitive UX and test-driven work in Agile teams.',
   highlights: [
     { label: 'Experience', value: '5+ Years' },
     { label: 'Location', value: 'Lahore, PK' },
@@ -58,7 +59,7 @@ export const ABOUT = {
   services: [
     {
       title: 'AI & Agentic Systems',
-      desc: 'Building LLM-powered products: prompt engineering, RAG pipelines, and autonomous AI agents that ship in production.',
+      desc: 'RAG pipelines with vector search, LLM integration and agents built with LangChain, LangGraph and MCP, shipped in production.',
     },
     {
       title: 'Frontend Architecture',
@@ -66,7 +67,7 @@ export const ABOUT = {
     },
     {
       title: 'Backend & APIs',
-      desc: 'Building REST and real-time APIs with Django, WebSockets, and SSE, backed by PostgreSQL and Redis.',
+      desc: 'REST and real-time APIs with Django, DRF and FastAPI, streaming over WebSockets and SSE, backed by PostgreSQL and Redis.',
     },
     {
       title: 'UI/UX Engineering',
@@ -79,11 +80,19 @@ export const PROJECTS = [
   {
     id: 'booosted',
     title: 'Booosted',
-    subtitle: 'AI Chatbots — Cogent Labs',
+    subtitle: 'AI Chatbots · Cogent Labs',
     description:
-      'No-code AI chatbots trained on client data — cut page load times 30% and improved response time 40% via WebSockets/SSE. Now one of the leading chatbot services in Finland.',
-    tags: ['React', 'AI', 'WebSockets'],
+      'An end-to-end RAG chatbot platform I own from the React frontend to the AI layer. Clients train bots on file uploads and web URLs that are chunked, embedded and indexed for vector search, and answers stream into their own branded widget in real time.',
+    tags: ['AI', 'RAG', 'Vector Search', 'React', 'Django', 'PostgreSQL', 'SSE'],
     link: 'https://booosted.fi/',
+    featured: true,
+    role: 'Primary engineer',
+    highlights: [
+      { icon: 'Upload', title: 'Train on your data', desc: 'File uploads and web URLs, chunked and embedded' },
+      { icon: 'Search', title: 'Vector retrieval', desc: 'RAG answers grounded in each client’s own content' },
+      { icon: 'Zap', title: 'Streams live', desc: 'Replies appear as they generate, no waiting' },
+      { icon: 'Languages', title: 'Brand-ready widget', desc: 'Fully customisable look with i18n built in' },
+    ],
     icon: 'MessageSquareText',
     accent: 'from-cyan-500 to-blue-600',
     iconTint: 'text-cyan-400',
@@ -92,10 +101,10 @@ export const PROJECTS = [
   {
     id: 'zendash',
     title: 'Zendash',
-    subtitle: 'Marketing Analytics — Cogent Labs',
+    subtitle: 'Marketing Analytics · Cogent Labs',
     description:
-      'Led a team of three building a drag-and-drop analytics dashboard with ApexCharts and Gen AI-written summaries.',
-    tags: ['React', 'Stripe', 'Charts', 'AI'],
+      'A marketing analytics aggregator for SMBs with a drag-and-drop dashboard builder, interactive ApexCharts views, Stripe subscriptions and Generative AI that writes dashboard summaries and insights.',
+    tags: ['AI', 'React', 'ApexCharts', 'Stripe'],
     link: 'https://zendash.com/',
     icon: 'BarChart3',
     accent: 'from-indigo-500 to-purple-600',
@@ -105,10 +114,10 @@ export const PROJECTS = [
   {
     id: 'xon',
     title: 'XON',
-    subtitle: 'Flashcard App — Cogent Labs',
+    subtitle: 'Flashcard App · Cogent Labs',
     description:
-      'A Notion-like rich text editor with 5+ dynamic flashcard types, built on a reusable, scalable component system.',
-    tags: ['React', 'Redux', 'Notion', 'AI'],
+      'A Notion-like rich text editor for authoring flashcards, with 4+ interactive card types built on a reusable, scalable component system.',
+    tags: ['React', 'TypeScript', 'Redux'],
     link: 'https://xon.so/',
     icon: 'BookOpen',
     accent: 'from-teal-500 to-cyan-600',
@@ -118,9 +127,9 @@ export const PROJECTS = [
   {
     id: 'blabble',
     title: 'Blabble',
-    subtitle: 'Mortgage Lead Management — Cogent Labs',
+    subtitle: 'Mortgage Lead Management · Cogent Labs',
     description:
-      'Real-time UK mortgage lead management as an offline-capable PWA with MUI theming and secure Stripe billing.',
+      'A UK mortgage platform for buying, managing and converting leads in real time, shipped as an offline-capable PWA with a unified MUI theme and Stripe billing.',
     tags: ['React', 'PWA', 'Stripe', 'Redux-Saga', 'MUI'],
     link: 'https://blabble.co.uk/',
     icon: 'Building2',
@@ -131,7 +140,7 @@ export const PROJECTS = [
   {
     id: 'zain',
     title: 'Zain Annual Report 2020',
-    subtitle: 'Interactive Report — LogicsDrive',
+    subtitle: 'Interactive Report · LogicsDrive',
     description: 'A 10+ page interactive annual report for Zain Kuwait, animated with GSAP 3 for a product-like feel.',
     tags: ['Vue', 'Bootstrap', 'GSAP', 'Responsive'],
     link: 'https://www.zain.com/en/investor-relations/financial-reports/?report=2020',
@@ -143,7 +152,7 @@ export const PROJECTS = [
   {
     id: 'aqarat',
     title: 'Aqarat',
-    subtitle: 'Real Estate Listings — LogicsDrive',
+    subtitle: 'Real Estate Listings · LogicsDrive',
     description:
       'Property search, filtering, and dynamic listing pages for a fast, GSAP-animated real estate platform.',
     tags: ['GSAP', 'Responsive'],
@@ -158,24 +167,33 @@ export const PROJECTS = [
 export const SKILLS = [
   {
     category: 'AI & Automation',
-    items: ['n8n', 'Generative AI', 'LLM Integration', 'Prompt Engineering', 'RAG', 'Agentic AI', 'AI Agents', 'MCP'],
+    items: [
+      'RAG',
+      'LangChain',
+      'LangGraph',
+      'MCP',
+      'AI Agents',
+      'LLM Integration',
+      'n8n',
+      'Prompt Engineering',
+      'Generative AI',
+      'Agentic AI',
+      'Vector Search',
+    ],
   },
-  { category: 'Core Technologies', items: ['JavaScript', 'TypeScript', 'Python', 'React.js', 'Next.js'] },
-  {
-    category: 'State & Data',
-    items: ['React Query', 'Redux Toolkit', 'Redux (Thunk/Saga)', 'Zustand', 'React Hook Form', 'Zod'],
-  },
-  {
-    category: 'Styling & Design',
-    items: ['Tailwind CSS', 'SCSS/SASS', 'Material UI (MUI)', 'Ant Design', 'Shadcn/UI', 'GSAP 3'],
-  },
+  { category: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'HTML/CSS'] },
+  { category: 'Frontend', items: ['React.js', 'Next.js', 'React Query', 'React Hook Form', 'Zod'] },
+  { category: 'State Management', items: ['Redux', 'Redux Toolkit', 'Redux Thunk', 'Redux-Saga', 'Zustand'] },
+  { category: 'Styling & Motion', items: ['Tailwind CSS', 'Material UI', 'Shadcn/UI', 'SCSS', 'GSAP 3'] },
   {
     category: 'Backend & APIs',
-    items: ['Django', 'Django REST Framework', 'PostgreSQL', 'Redis', 'WebSockets', 'SSE', 'Webhooks'],
+    items: ['Django', 'Django REST Framework', 'FastAPI', 'REST APIs', 'PostgreSQL', 'Redis', 'WebSockets', 'SSE', 'Webhooks'],
   },
-  { category: 'Testing & Quality', items: ['React Testing Library', 'Vitest', 'Jest', 'Cypress'] },
-  { category: 'Integrations', items: ['Stripe', 'Sentry', 'Google Analytics', 'PWA', 'ApexCharts'] },
-  { category: 'Infrastructure', items: ['GitHub Actions', 'Vercel', 'Netlify', 'Docker', 'CI/CD Pipelines'] },
+  { category: 'Testing', items: ['React Testing Library', 'Vitest', 'Jest', 'Cypress'] },
+  {
+    category: 'Cloud & Deployment',
+    items: ['AWS', 'GCP', 'Docker', 'Nginx', 'GitHub Actions', 'Vercel', 'Netlify', 'Stripe', 'Sentry', 'Google Analytics', 'PWA'],
+  },
 ];
 
 export const CERTIFICATIONS = [
@@ -186,6 +204,13 @@ export const CERTIFICATIONS = [
     date: 'Jun 2026',
     skills: ['Model Context Protocol (MCP)', 'Agents'],
     link: 'https://verify.skilljar.com/c/xai23jomkjwe',
+  },
+  {
+    id: 'claude-code-in-action',
+    title: 'Claude Code in Action',
+    issuer: 'Anthropic',
+    date: '2026',
+    skills: [],
   },
   {
     id: 'ai-fluency',
@@ -239,7 +264,7 @@ export const RECOMMENDATIONS = [
     photo: zainabPhoto,
     linkedin: 'https://www.linkedin.com/in/zainab-fatima-84489820a/',
     quote:
-      'He’s a skilled frontend developer with a strong grasp of React and a great eye for detail. He never gets too comfortable with what he already knows — if he’s good at one thing, he challenges himself to master something new. His patience, collaborative mindset, and willingness to support the team make him a great person to work with.',
+      'He’s a skilled frontend developer with a strong grasp of React and a great eye for detail. He never gets too comfortable with what he already knows, if he’s good at one thing, he challenges himself to master something new. His patience, collaborative mindset, and willingness to support the team make him a great person to work with.',
   },
   {
     id: 'hammad-ali',
@@ -261,7 +286,7 @@ export const RECOMMENDATIONS = [
     photo: usmanPhoto,
     linkedin: 'https://www.linkedin.com/in/usman-tariq-sqae/',
     quote:
-      'Ayyan has consistently impressed me with his mastery in React, Redux, and UI development — translating complex requirements into clean, intuitive, high-performing interfaces. What truly sets him apart is his calm attitude: soft-spoken, easy to work with, and incredibly dependable. I can’t recommend Ayyan highly enough.',
+      'Ayyan has consistently impressed me with his mastery in React, Redux, and UI development, translating complex requirements into clean, intuitive, high-performing interfaces. What truly sets him apart is his calm attitude: soft-spoken, easy to work with, and incredibly dependable. I can’t recommend Ayyan highly enough.',
   },
   {
     id: 'obaidullah-ishfaq',
@@ -283,7 +308,7 @@ export const RECOMMENDATIONS = [
     photo: meerPhoto,
     linkedin: 'https://www.linkedin.com/in/meerhamzadev/',
     quote:
-      'Ayyan led the entire frontend development effort independently on two projects, and both times he exceeded expectations. He doesn’t just write clean, efficient code; he builds interfaces that are thoughtful, intuitive, and aligned with product goals — a rare combination of technical sharpness, design sensibility, and deep product thinking.',
+      'Ayyan led the entire frontend development effort independently on two projects, and both times he exceeded expectations. He doesn’t just write clean, efficient code; he builds interfaces that are thoughtful, intuitive, and aligned with product goals, a rare combination of technical sharpness, design sensibility, and deep product thinking.',
   },
   {
     id: 'adeen-khan',
@@ -294,13 +319,13 @@ export const RECOMMENDATIONS = [
     photo: adeenPhoto,
     linkedin: 'https://www.linkedin.com/in/adeen-khan-0331101b2/',
     quote:
-      'He is one of the most exceptional frontend engineers I’ve collaborated with. His technical expertise is matched by his strong sense of product ownership — he not only builds clean, scalable interfaces but deeply understands product goals. Any team would be lucky to have someone as talented, dedicated, and upbeat as Ayyan!',
+      'He is one of the most exceptional frontend engineers I’ve collaborated with. His technical expertise is matched by his strong sense of product ownership, he not only builds clean, scalable interfaces but deeply understands product goals. Any team would be lucky to have someone as talented, dedicated, and upbeat as Ayyan!',
   },
 
   {
     id: 'saqlain-rasheed',
     name: 'Saqlain Rasheed',
-    role: 'Software Engineer — Ayyan’s mentor',
+    role: 'Software Engineer, Ayyan’s mentor',
     date: 'June 26, 2025',
     context: 'Saqlain was Ayyan’s mentor',
     photo: saqlainPhoto,
@@ -317,6 +342,56 @@ export const RECOMMENDATIONS = [
     linkedin: 'https://www.linkedin.com/in/laiba-athar-link/',
     quote:
       'Ayyan is a dedicated and talented professional. He is not only technically skilled but also a reliable team player who consistently supports his colleagues and contributes positively to the team.',
+  },
+];
+
+export const METRICS = [
+  { value: 5, suffix: '+', label: 'Years building for the web and AI' },
+  { value: 40, suffix: '%', label: 'Faster responses with WebSockets and SSE streaming' },
+  { value: 60, suffix: '%+', label: 'Code coverage after a test-driven workflow' },
+  { value: 30, suffix: '%', label: 'Better client-facing product performance' },
+];
+
+export const EXPERIENCE = [
+  {
+    company: 'Cogent Labs',
+    role: 'Full Stack Engineer',
+    period: 'Jan 2022 - Present',
+    current: true,
+    points: [
+      'Lead the frontend team across multiple products, mentoring engineers and building a shared component library that helped the whole company ship faster.',
+      'Grew from frontend ownership into full-stack delivery with Django and PostgreSQL, taking products from architecture through deployment.',
+      'Built real-time streaming with WebSockets and SSE, improving response time by 40%.',
+      'Introduced a test-driven workflow with React Testing Library and Vitest, lifting code coverage to 60%+ and cutting regressions.',
+      'Delivered end-to-end SaaS apps on React, React Query and RESTful APIs, improving client-facing performance by 30%.',
+    ],
+    stack: ['React', 'TypeScript', 'Django', 'PostgreSQL', 'Redis', 'RAG', 'LLMs'],
+  },
+  {
+    company: 'LogicsDrive',
+    role: 'Frontend Engineer',
+    period: 'Feb 2021 - Jan 2022',
+    points: [
+      'Delivered responsive, high-fidelity interfaces across 5+ client engagements in telecom and real estate, including Zain Group and Aqarat.',
+      'Built Zain Kuwait’s interactive 10+ page annual report with GSAP 3 animations and reusable components.',
+      'Built core Aqarat features: property search, filtering and dynamic listing pages.',
+      'Worked with design, backend and QA teams to keep delivery on schedule.',
+    ],
+    stack: ['Vue.js', 'GSAP 3', 'SCSS', 'Bootstrap'],
+  },
+];
+
+export const EDUCATION = [
+  {
+    degree: 'BS Computer Science',
+    school: 'Government College University',
+    period: '2018 - 2022',
+    note: 'CGPA 3.27',
+  },
+  {
+    degree: 'F.Sc Pre-Engineering',
+    school: 'Government Graduate College of Science',
+    period: '2016 - 2018',
   },
 ];
 

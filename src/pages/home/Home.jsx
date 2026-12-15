@@ -1,13 +1,16 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
 import gsap from 'gsap';
+import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 
 import About from '../../components/About';
 import Certifications from '../../components/Certifications';
 import ChatBot from '../../components/ChatBot';
 import Contact from '../../components/Contact';
 import CustomCursor from '../../components/CustomCursor';
+import Experience from '../../components/Experience';
 import Footer from '../../components/Footer';
 import Hero from '../../components/Hero';
 import Navigation from '../../components/Navigation';
@@ -15,10 +18,12 @@ import Projects from '../../components/Projects';
 import Recommendations from '../../components/Recommendations';
 import ScrollToTop from '../../components/ScrollToTop';
 import Skills from '../../components/Skills';
+import TechMarquee from '../../components/TechMarquee';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
 
-ScrollTrigger.defaults({ toggleActions: 'play none none none' });
+const MOTION_OK = '(prefers-reduced-motion: no-preference)';
+const FINE_POINTER = '(hover: hover) and (pointer: fine)';
 
 function Home() {
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -33,288 +38,260 @@ function Home() {
   const cursorRef = useRef(null);
 
   useLayoutEffect(() => {
-    let ctx = gsap.context(() => {
-      // Hero Entrance
-      const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-      heroTl
-        .from('.hero-badge', { opacity: 0, y: 20, duration: 0.8 })
-        .from('.hero-sub', { opacity: 0, y: 30, duration: 1 }, '-=0.5')
-        .from('.hero-title', { opacity: 0, scale: 0.95, y: 50, duration: 1.2 }, '-=0.6')
-        .from('.hero-role', { opacity: 0, y: 20, duration: 0.8 }, '-=0.8')
-        .from('.hero-desc', { opacity: 0, y: 20, duration: 0.8 }, '-=0.6')
-        .from('.hero-cta', { opacity: 0, scale: 0.8, duration: 0.8, ease: 'back.out(1.7)' }, '-=0.4');
+    const mm = gsap.matchMedia(component);
 
-      // Navigation Entrance
-      gsap.from('.nav-bar', {
-        opacity: 0,
-        y: -30,
-        duration: 0.8,
-        delay: 0.2,
-        ease: 'power3.out',
+    /* ---------- Scroll and entrance motion ---------- */
+    mm.add(MOTION_OK, () => {
+      // Hero entrance: the name rises letter by letter out of a mask
+      const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+
+      gsap.from('.nav-bar', { y: -40, opacity: 0, duration: 1, delay: 0.2, ease: 'expo.out', clearProps: 'all' });
+
+      SplitText.create('.hero-title', {
+        type: 'chars',
+        mask: 'chars',
+        autoSplit: true,
+        onSplit: self =>
+          heroTl.from(self.chars, { yPercent: 110, duration: 1.2, stagger: 0.035 }, 0.1),
       });
 
-      // Floating CTA Animation
-      gsap.to('.hero-cta-button', {
-        y: -10,
-        duration: 2,
+      heroTl
+        .from('.hero-badge', { y: 16, opacity: 0, duration: 0.9 }, 0)
+        .from('.hero-role', { y: 24, opacity: 0, duration: 1 }, 0.55)
+        .from('.hero-desc', { y: 24, opacity: 0, duration: 1 }, 0.65)
+        .from('.hero-cta > *', { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.75)
+        .from(
+          '.hero-console',
+          { y: 60, opacity: 0, scale: 0.94, filter: 'blur(12px)', duration: 1.6, clearProps: 'filter' },
+          0.4,
+        )
+        .from('.hero-scroll', { opacity: 0, duration: 1 }, 1.2);
+
+      // Scroll cue line
+      gsap.fromTo('.scroll-line', { yPercent: -100 }, { yPercent: 200, duration: 1.6, repeat: -1, ease: 'power2.inOut' });
+
+      // Slow breathing aurora
+      gsap.to('.hero-aurora', {
+        scale: 1.15,
+        xPercent: i => (i % 2 ? -8 : 8),
+        duration: 7,
         repeat: -1,
         yoyo: true,
-        ease: 'power1.inOut',
-        stagger: 0.2,
+        ease: 'sine.inOut',
+        stagger: 1.5,
       });
 
-      // Background Parallax
-      gsap.to('.bg-glow', {
-        scrollTrigger: {
-          trigger: 'body',
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1.5,
-        },
-        y: i => (i % 2 === 0 ? 100 : -100),
-        x: i => (i % 2 === 0 ? 50 : -50),
+      // Hero recedes as you leave it
+      gsap.to('.hero-console', {
+        yPercent: -12,
         ease: 'none',
+        scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true },
       });
 
-      // Section Heading Reveals
-      gsap.utils.toArray('section h2').forEach(heading => {
-        gsap.from(heading, {
-          scrollTrigger: {
-            trigger: heading,
-            start: 'top 90%',
-          },
-          opacity: 0,
-          y: 40,
-          duration: 1,
-          ease: 'power4.out',
+      // Statement: words light up in reading order
+      gsap.fromTo(
+        '.statement-word',
+        { opacity: 0.15 },
+        {
+          opacity: 1,
+          stagger: 0.1,
+          ease: 'none',
+          scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 },
+        },
+      );
+
+      // Section headings: eyebrow, then lines rising from a mask
+      gsap.utils.toArray('.section-title').forEach(title => {
+        const wrap = title.parentElement;
+        SplitText.create(title, {
+          type: 'lines',
+          mask: 'lines',
+          linesClass: 'split-line',
+          autoSplit: true,
+          onSplit: self =>
+            gsap
+              .timeline({ scrollTrigger: { trigger: wrap, start: 'top 85%', once: true } })
+              .from(wrap.querySelector('.section-eyebrow'), { y: 12, opacity: 0, duration: 0.7, ease: 'expo.out' })
+              .from(self.lines, { yPercent: 105, duration: 1.1, stagger: 0.1, ease: 'expo.out' }, 0.1)
+              .from(wrap.querySelector('.section-intro'), { y: 16, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.35),
         });
       });
 
-      // Section Divider Bar Reveals
-      gsap.utils.toArray('.section-divider').forEach(divider => {
-        gsap.from(divider, {
-          scrollTrigger: {
-            trigger: divider,
-            start: 'top 90%',
-          },
-          scaleX: 0,
-          duration: 0.8,
-          delay: 0.3,
-          ease: 'power3.inOut',
+      // Experience timeline draws itself, dots pop as the line reaches them
+      gsap.fromTo(
+        '.timeline-progress',
+        { scaleY: 0 },
+        { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: 0.5 } },
+      );
+      gsap.utils.toArray('.timeline-dot').forEach(dot => {
+        gsap.from(dot, {
+          scale: 0,
+          duration: 0.7,
+          ease: 'back.out(2.5)',
+          scrollTrigger: { trigger: dot, start: 'top 70%', once: true },
         });
       });
 
-      // About Animation
-      gsap.from('#about-content', {
-        scrollTrigger: {
-          trigger: '#about',
-          start: 'top 85%',
-        },
-        opacity: 0,
-        y: 40,
-        duration: 1,
-        ease: 'power3.out',
-        immediateRender: false,
-      });
-
-      // About Highlight Cards
-      gsap.from('.about-highlight', {
-        scrollTrigger: {
-          trigger: '#about',
-          start: 'top 75%',
-        },
-        opacity: 0,
-        y: 20,
-        scale: 0.85,
-        stagger: 0.12,
-        duration: 0.6,
-        ease: 'back.out(1.7)',
-        immediateRender: false,
-      });
-
-      // About Service Cards
-      gsap.from('.about-service', {
-        scrollTrigger: {
-          trigger: '#about',
-          start: 'top 70%',
-        },
-        opacity: 0,
-        x: 30,
-        stagger: 0.1,
-        duration: 0.7,
-        ease: 'power3.out',
-        immediateRender: false,
-      });
-
-      // Project Cards Animation — staggered rise with soft focus pull
-      gsap.utils.toArray('.project-card').forEach((card, i) => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 88%',
-          },
-        });
-
-        tl.from(card, {
-          opacity: 0,
-          y: 70,
-          scale: 0.92,
-          filter: 'blur(6px)',
-          duration: 0.9,
-          delay: (i % 2) * 0.15,
-          ease: 'power3.out',
-          immediateRender: false,
-        }).from(
-          card.querySelectorAll('.project-tag'),
-          {
+      // Cards rise in small batches as they arrive
+      ScrollTrigger.batch('.reveal-card, .project-card', {
+        start: 'top 90%',
+        once: true,
+        onEnter: batch =>
+          gsap.from(batch, {
+            y: 48,
             opacity: 0,
-            y: 10,
-            stagger: 0.05,
-            duration: 0.4,
-            ease: 'power2.out',
-          },
-          '-=0.35',
-        );
+            scale: 0.97,
+            duration: 1.1,
+            stagger: 0.09,
+            ease: 'expo.out',
+            clearProps: 'transform,opacity',
+          }),
       });
 
-      // Skills Animation
-      gsap.from('.skill-group', {
-        scrollTrigger: {
-          trigger: '#technologies',
-          start: 'top 85%',
-        },
-        opacity: 0,
-        y: 30,
-        stagger: 0.1,
-        duration: 0.8,
-        ease: 'power3.out',
-        immediateRender: false,
-      });
-
-      // Skill Chip Pop-in
-      gsap.from('.skill-chip', {
-        scrollTrigger: {
-          trigger: '#technologies',
-          start: 'top 75%',
-        },
-        opacity: 0,
-        scale: 0.5,
-        y: 10,
-        stagger: 0.02,
-        duration: 0.5,
-        ease: 'back.out(2)',
-        immediateRender: false,
-      });
-
-      // Certifications Animation
-      gsap.from('.cert-card', {
-        scrollTrigger: {
-          trigger: '#certifications',
-          start: 'top 85%',
-        },
-        opacity: 0,
-        y: 30,
-        stagger: 0.1,
-        duration: 0.8,
-        ease: 'power3.out',
-        immediateRender: false,
-      });
-
-      // Certification Icon Bounce
-      gsap.from('.cert-icon', {
-        scrollTrigger: {
-          trigger: '#certifications',
-          start: 'top 80%',
-        },
-        scale: 0,
-        rotate: -90,
-        stagger: 0.1,
-        duration: 0.6,
-        delay: 0.15,
-        ease: 'back.out(2.5)',
-        immediateRender: false,
-      });
-
-      // Recommendations Animation
-      gsap.from('.recommendation-card', {
-        scrollTrigger: {
-          trigger: '#recommendations',
-          start: 'top 85%',
-        },
-        opacity: 0,
-        y: 30,
-        stagger: 0.1,
-        duration: 0.8,
-        ease: 'power3.out',
-        immediateRender: false,
-      });
-
-      // Contact Animation
-      gsap.from('.contact-item', {
-        scrollTrigger: {
-          trigger: '#contact',
-          start: 'top 90%',
-        },
-        opacity: 0,
-        x: -20,
-        stagger: 0.1,
-        duration: 0.6,
-        ease: 'power2.out',
-        immediateRender: false,
-      });
-
-      // Custom Cursor Logic
-      const cursor = cursorRef.current;
-
-      const onMouseMove = e => {
-        // Move cursor
-        gsap.to(cursor, {
-          x: e.clientX,
-          y: e.clientY,
-          duration: 0.1,
-          ease: 'power2.out',
+      // Project screenshots wipe open
+      gsap.utils.toArray('.project-media').forEach(media => {
+        gsap.from(media, {
+          clipPath: 'inset(100% 0% 0% 0%)',
+          duration: 1.4,
+          ease: 'expo.inOut',
+          clearProps: 'clipPath',
+          scrollTrigger: { trigger: media, start: 'top 88%', once: true },
         });
+      });
 
-        // Toggle active state based on target
-        const isInteractive = e.target.closest('a, button, .glass, .hero-cta-button, .contact-item');
-        const isText = e.target.closest('h1, h2, h3, h4, h5, h6, p, span, li');
+      // Featured project: highlights stagger in, then the live widget pops over the screenshot
+      gsap
+        .timeline({ scrollTrigger: { trigger: '.featured-frame', start: 'top 80%', once: true } })
+        .from('.featured-point', { y: 20, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out' })
+        .from(
+          '.featured-widget',
+          { y: 60, opacity: 0, scale: 0.9, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity' },
+          0.3,
+        );
 
-        if (isInteractive || isText) {
-          cursor.classList.add('active');
-        } else {
-          cursor.classList.remove('active');
+      // Numbers count up
+      gsap.utils.toArray('.count-up').forEach(el => {
+        const value = Number(el.dataset.value);
+        const obj = { v: 0 };
+        el.textContent = '0';
+        gsap.to(obj, {
+          v: value,
+          duration: 1.8,
+          ease: 'power3.out',
+          onUpdate: () => {
+            el.textContent = Math.round(obj.v);
+          },
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        });
+      });
+
+      // AI orbit nodes pop onto the ring
+      gsap.from('.orbit-node', {
+        scale: 0,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.07,
+        ease: 'back.out(2)',
+        scrollTrigger: { trigger: '#technologies', start: 'top 60%', once: true },
+      });
+
+      // Contact headline
+      // (lines are masked in markup: splitting the gradient text would break its clip)
+      gsap.from('.contact-line', {
+        yPercent: 110,
+        duration: 1.2,
+        stagger: 0.12,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '.contact-panel', start: 'top 75%', once: true },
+      });
+
+      // Footer wordmark fades up once (never clipped by a scroll offset)
+      gsap.from('.footer-word', {
+        opacity: 0,
+        y: 30,
+        duration: 1.4,
+        ease: 'expo.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: 'footer', start: 'top 95%', once: true },
+      });
+    });
+
+    /* ---------- Pointer effects (mouse / trackpad only) ---------- */
+    mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => {
+      const root = document.documentElement;
+      const cursor = cursorRef.current;
+      const xTo = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3.out' });
+      const yTo = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3.out' });
+
+      const onMove = e => {
+        root.classList.add('has-cursor');
+        xTo(e.clientX);
+        yTo(e.clientY);
+        cursor.classList.toggle('is-active', !!e.target.closest('a, button, .orbit-node'));
+
+        const card = e.target.closest('.spotlight');
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
         }
       };
+      const onLeave = () => root.classList.remove('has-cursor');
 
-      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('pointermove', onMove, { passive: true });
+      document.addEventListener('pointerleave', onLeave);
+
+      // Magnetic buttons lean toward the pointer
+      const cleanups = gsap.utils.toArray('.magnetic').map(el => {
+        const mx = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+        const my = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+        const move = e => {
+          const r = el.getBoundingClientRect();
+          mx((e.clientX - (r.left + r.width / 2)) * 0.3);
+          my((e.clientY - (r.top + r.height / 2)) * 0.4);
+        };
+        const leave = () => {
+          mx(0);
+          my(0);
+        };
+        el.addEventListener('pointermove', move);
+        el.addEventListener('pointerleave', leave);
+        return () => {
+          el.removeEventListener('pointermove', move);
+          el.removeEventListener('pointerleave', leave);
+        };
+      });
 
       return () => {
-        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerleave', onLeave);
+        root.classList.remove('has-cursor');
+        cleanups.forEach(fn => fn());
       };
-    }, component);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-slate-950 text-slate-50 selection:bg-cyan-500/30 light:bg-slate-50 light:text-slate-900" ref={component}>
-      <div className="noise" />
-
-      {/* Background elements */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="bg-glow absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[120px] light:opacity-40" />
-        <div className="bg-glow absolute -right-40 top-1/4 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[120px] light:opacity-40" />
-        <div className="bg-glow absolute bottom-0 left-1/2 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-cyan-400/5 blur-[100px] light:opacity-40" />
-      </div>
+    <div
+      className="relative min-h-screen overflow-x-clip bg-[#05070d] text-slate-50 light:bg-slate-50 light:text-slate-900"
+      ref={component}
+    >
+      <div className="noise" aria-hidden="true" />
 
       <Navigation />
-      <Hero heroRef={heroRef} />
-      <About aboutRef={aboutRef} />
-      <Projects projectsRef={projectsRef} />
-      <Skills skillsRef={skillsRef} />
-      <Certifications certificationsRef={certificationsRef} />
-      <Recommendations recommendationsRef={recommendationsRef} />
-      <Contact contactRef={contactRef} />
+      <main>
+        <Hero heroRef={heroRef} />
+        <TechMarquee />
+        <About aboutRef={aboutRef} />
+        <Experience />
+        <Projects projectsRef={projectsRef} />
+        <Skills skillsRef={skillsRef} />
+        <Certifications certificationsRef={certificationsRef} />
+        <Recommendations recommendationsRef={recommendationsRef} />
+        <Contact contactRef={contactRef} />
+      </main>
       <Footer />
       <ScrollToTop hidden={isChatOpen} />
       <ChatBot isOpen={isChatOpen} onOpenChange={setIsChatOpen} />

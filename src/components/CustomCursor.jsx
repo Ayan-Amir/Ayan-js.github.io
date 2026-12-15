@@ -1,5 +1,5 @@
 function CustomCursor({ cursorRef }) {
-  return <div ref={cursorRef} className="custom-cursor hidden md:block" />;
+  return <div ref={cursorRef} aria-hidden="true" className="cursor-ring hidden md:block" />;
 }
 
 export default CustomCursor;
